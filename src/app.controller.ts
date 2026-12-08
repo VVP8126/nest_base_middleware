@@ -1,4 +1,4 @@
-import { Controller, Delete, Get, Post, Put } from '@nestjs/common';
+import { Controller, Delete, Get, Post, Put, Patch } from '@nestjs/common';
 import { AppService } from './app.service.js';
 
 @Controller()
@@ -18,6 +18,11 @@ export class AppController {
   @Put('application')
   putHello(): string {
     return this.appService.putHello();
+  }
+
+  @Patch('application')
+  patchHello(): string {
+    return this.appService.patchHello();
   }
 
   @Delete('application')

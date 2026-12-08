@@ -14,6 +14,10 @@ export class AppService {
     return 'PUT method';
   }
 
+  patchHello(): string {
+    return 'PATCH method';
+  }
+
   deleteHello(): string {
     return 'DELETE method';
   }
