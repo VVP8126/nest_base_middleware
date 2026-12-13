@@ -1,5 +1,18 @@
-import { Controller, Delete, Get, Post, Put, Patch } from '@nestjs/common';
+import {
+  Controller,
+  Delete,
+  Get,
+  Post,
+  Put,
+  Patch,
+  Body,
+  UsePipes,
+  UseGuards,
+} from '@nestjs/common';
 import { AppService } from './app.service.js';
+import { CasePipe } from './common/pipes/case.pipe.js';
+import { AuthGuard } from './common/guard/auth.guard.js';
+import { UserAgent } from './common/decorators/user-agent.decorator.js';
 
 @Controller()
 export class AppController {
@@ -10,9 +23,26 @@ export class AppController {
     return this.appService.getHello();
   }
 
+  @UsePipes(CasePipe)
   @Post('application')
-  postHello(): string {
-    return this.appService.postHello();
+  postHello(@Body('data') data: string): string {
+    return this.appService.postHello(data);
+  }
+
+  @UseGuards(AuthGuard)
+  @Get('@me')
+  profile() {
+    return {
+      id: 1,
+      name: '111',
+    };
+  }
+
+  @Get('agent')
+  agent(@UserAgent() userAgent: string) {
+    return {
+      agent: userAgent,
+    };
   }
 
   @Put('application')

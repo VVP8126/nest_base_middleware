@@ -6,8 +6,8 @@ export class AppService {
     return 'GET method';
   }
 
-  postHello(): string {
-    return 'POST method';
+  postHello(data: string): string {
+    return `Passed value in lowercase: ${data}`;
   }
 
   putHello(): string {
