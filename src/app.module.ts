@@ -7,9 +7,10 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { LogMiddleware } from './common/middleware/logger.middleware.js';
 import { functionalLogger } from './common/middleware/logger.functional.js';
+import { EntityModule } from './entity/entity.module.js';
 
 @Module({
-  imports: [],
+  imports: [EntityModule],
   controllers: [AppController],
   providers: [AppService],
 })

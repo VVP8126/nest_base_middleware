@@ -13,7 +13,9 @@ import { AppService } from './app.service.js';
 import { CasePipe } from './common/pipes/case.pipe.js';
 import { AuthGuard } from './common/guard/auth.guard.js';
 import { UserAgent } from './common/decorators/user-agent.decorator.js';
+import { ApiTags } from '@nestjs/swagger';
 
+@ApiTags('AppRoot')
 @Controller()
 export class AppController {
   constructor(private readonly appService: AppService) {}
